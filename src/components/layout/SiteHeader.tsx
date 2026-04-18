@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Link, NavLink as RRNavLink, useLocation } from "react-router-dom";
-import { Menu, X, Home, Store, ChevronDown } from "lucide-react";
+import { Menu, X, Home, Store, LayoutDashboard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/Logo";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/hooks/useAuth";
 
 const navItems = [
   { to: "/properties", label: "Properties", icon: Home },
@@ -15,6 +16,7 @@ const navItems = [
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const { user } = useAuth();
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/85 backdrop-blur-xl">
@@ -45,9 +47,15 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <Button asChild variant="ghost" size="sm">
-            <Link to="/auth">Sign in</Link>
-          </Button>
+          {user ? (
+            <Button asChild variant="ghost" size="sm">
+              <Link to="/dashboard"><LayoutDashboard className="h-4 w-4" /> Dashboard</Link>
+            </Button>
+          ) : (
+            <Button asChild variant="ghost" size="sm">
+              <Link to="/auth">Sign in</Link>
+            </Button>
+          )}
           <Button asChild variant="hero" size="sm">
             <Link to="/list-property">List a property</Link>
           </Button>
@@ -77,7 +85,9 @@ export function SiteHeader() {
             ))}
             <div className="mt-2 grid grid-cols-2 gap-2 px-1">
               <Button asChild variant="outline" size="sm">
-                <Link to="/auth" onClick={() => setOpen(false)}>Sign in</Link>
+                <Link to={user ? "/dashboard" : "/auth"} onClick={() => setOpen(false)}>
+                  {user ? "Dashboard" : "Sign in"}
+                </Link>
               </Button>
               <Button asChild variant="hero" size="sm">
                 <Link to="/list-property" onClick={() => setOpen(false)}>List property</Link>

@@ -14,16 +14,396 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      conversations: {
+        Row: {
+          created_at: string
+          id: string
+          last_message_at: string
+          marketplace_item_id: string | null
+          participant_one: string
+          participant_two: string
+          property_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          last_message_at?: string
+          marketplace_item_id?: string | null
+          participant_one: string
+          participant_two: string
+          property_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          last_message_at?: string
+          marketplace_item_id?: string | null
+          participant_one?: string
+          participant_two?: string
+          property_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conversations_marketplace_item_id_fkey"
+            columns: ["marketplace_item_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conversations_property_id_fkey"
+            columns: ["property_id"]
+            isOneToOne: false
+            referencedRelation: "properties"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      favorites: {
+        Row: {
+          created_at: string
+          id: string
+          marketplace_item_id: string | null
+          property_id: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          marketplace_item_id?: string | null
+          property_id?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          marketplace_item_id?: string | null
+          property_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "favorites_marketplace_item_id_fkey"
+            columns: ["marketplace_item_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "favorites_property_id_fkey"
+            columns: ["property_id"]
+            isOneToOne: false
+            referencedRelation: "properties"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketplace_items: {
+        Row: {
+          address: string | null
+          category: Database["public"]["Enums"]["marketplace_category"]
+          city: string
+          condition: Database["public"]["Enums"]["item_condition"]
+          created_at: string
+          description: string | null
+          id: string
+          images: string[] | null
+          negotiable: boolean | null
+          price: number
+          seller_id: string
+          state: string
+          status: Database["public"]["Enums"]["listing_status"]
+          title: string
+          updated_at: string
+          views: number
+        }
+        Insert: {
+          address?: string | null
+          category: Database["public"]["Enums"]["marketplace_category"]
+          city?: string
+          condition?: Database["public"]["Enums"]["item_condition"]
+          created_at?: string
+          description?: string | null
+          id?: string
+          images?: string[] | null
+          negotiable?: boolean | null
+          price: number
+          seller_id: string
+          state?: string
+          status?: Database["public"]["Enums"]["listing_status"]
+          title: string
+          updated_at?: string
+          views?: number
+        }
+        Update: {
+          address?: string | null
+          category?: Database["public"]["Enums"]["marketplace_category"]
+          city?: string
+          condition?: Database["public"]["Enums"]["item_condition"]
+          created_at?: string
+          description?: string | null
+          id?: string
+          images?: string[] | null
+          negotiable?: boolean | null
+          price?: number
+          seller_id?: string
+          state?: string
+          status?: Database["public"]["Enums"]["listing_status"]
+          title?: string
+          updated_at?: string
+          views?: number
+        }
+        Relationships: []
+      }
+      messages: {
+        Row: {
+          content: string
+          conversation_id: string
+          created_at: string
+          id: string
+          read: boolean
+          sender_id: string
+        }
+        Insert: {
+          content: string
+          conversation_id: string
+          created_at?: string
+          id?: string
+          read?: boolean
+          sender_id: string
+        }
+        Update: {
+          content?: string
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          read?: boolean
+          sender_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          bio: string | null
+          city: string | null
+          created_at: string
+          display_name: string | null
+          id: string
+          phone: string | null
+          state: string | null
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          city?: string | null
+          created_at?: string
+          display_name?: string | null
+          id: string
+          phone?: string | null
+          state?: string | null
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          city?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          phone?: string | null
+          state?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      properties: {
+        Row: {
+          address: string
+          amenities: string[] | null
+          area_sqm: number | null
+          bathrooms: number | null
+          bedrooms: number | null
+          city: string
+          created_at: string
+          description: string | null
+          furnished: boolean | null
+          id: string
+          images: string[] | null
+          owner_id: string
+          price: number
+          price_period: Database["public"]["Enums"]["price_period"]
+          property_type: Database["public"]["Enums"]["property_type"]
+          state: string
+          status: Database["public"]["Enums"]["listing_status"]
+          title: string
+          toilets: number | null
+          updated_at: string
+          verified: boolean
+          views: number
+          ward: string | null
+        }
+        Insert: {
+          address: string
+          amenities?: string[] | null
+          area_sqm?: number | null
+          bathrooms?: number | null
+          bedrooms?: number | null
+          city?: string
+          created_at?: string
+          description?: string | null
+          furnished?: boolean | null
+          id?: string
+          images?: string[] | null
+          owner_id: string
+          price: number
+          price_period?: Database["public"]["Enums"]["price_period"]
+          property_type: Database["public"]["Enums"]["property_type"]
+          state?: string
+          status?: Database["public"]["Enums"]["listing_status"]
+          title: string
+          toilets?: number | null
+          updated_at?: string
+          verified?: boolean
+          views?: number
+          ward?: string | null
+        }
+        Update: {
+          address?: string
+          amenities?: string[] | null
+          area_sqm?: number | null
+          bathrooms?: number | null
+          bedrooms?: number | null
+          city?: string
+          created_at?: string
+          description?: string | null
+          furnished?: boolean | null
+          id?: string
+          images?: string[] | null
+          owner_id?: string
+          price?: number
+          price_period?: Database["public"]["Enums"]["price_period"]
+          property_type?: Database["public"]["Enums"]["property_type"]
+          state?: string
+          status?: Database["public"]["Enums"]["listing_status"]
+          title?: string
+          toilets?: number | null
+          updated_at?: string
+          verified?: boolean
+          views?: number
+          ward?: string | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      verifications: {
+        Row: {
+          admin_notes: string | null
+          created_at: string
+          full_name: string
+          id: string
+          id_document_url: string | null
+          id_type: string
+          proof_document_url: string | null
+          requested_role: Database["public"]["Enums"]["app_role"]
+          status: Database["public"]["Enums"]["verification_status"]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          admin_notes?: string | null
+          created_at?: string
+          full_name: string
+          id?: string
+          id_document_url?: string | null
+          id_type: string
+          proof_document_url?: string | null
+          requested_role?: Database["public"]["Enums"]["app_role"]
+          status?: Database["public"]["Enums"]["verification_status"]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          admin_notes?: string | null
+          created_at?: string
+          full_name?: string
+          id?: string
+          id_document_url?: string | null
+          id_type?: string
+          proof_document_url?: string | null
+          requested_role?: Database["public"]["Enums"]["app_role"]
+          status?: Database["public"]["Enums"]["verification_status"]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "agent" | "owner" | "user"
+      item_condition: "new" | "used" | "refurbished" | "service"
+      listing_status: "active" | "inactive" | "rented" | "sold"
+      marketplace_category:
+        | "electronics"
+        | "fashion"
+        | "home_kitchen"
+        | "services"
+        | "vehicles"
+        | "phones"
+        | "food"
+        | "beauty"
+        | "other"
+      price_period: "yearly" | "monthly" | "one_time"
+      property_type:
+        | "apartment"
+        | "house"
+        | "shop"
+        | "land"
+        | "office"
+        | "self_contain"
+        | "duplex"
+      verification_status: "pending" | "approved" | "rejected"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +530,32 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "agent", "owner", "user"],
+      item_condition: ["new", "used", "refurbished", "service"],
+      listing_status: ["active", "inactive", "rented", "sold"],
+      marketplace_category: [
+        "electronics",
+        "fashion",
+        "home_kitchen",
+        "services",
+        "vehicles",
+        "phones",
+        "food",
+        "beauty",
+        "other",
+      ],
+      price_period: ["yearly", "monthly", "one_time"],
+      property_type: [
+        "apartment",
+        "house",
+        "shop",
+        "land",
+        "office",
+        "self_contain",
+        "duplex",
+      ],
+      verification_status: ["pending", "approved", "rejected"],
+    },
   },
 } as const

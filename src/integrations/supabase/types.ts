@@ -59,6 +59,27 @@ export type Database = {
           },
         ]
       }
+      email_blocklist: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          reason: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          reason?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          reason?: string | null
+        }
+        Relationships: []
+      }
       favorites: {
         Row: {
           created_at: string
@@ -201,6 +222,7 @@ export type Database = {
           phone: string | null
           state: string | null
           updated_at: string
+          verified: boolean
         }
         Insert: {
           avatar_url?: string | null
@@ -212,6 +234,7 @@ export type Database = {
           phone?: string | null
           state?: string | null
           updated_at?: string
+          verified?: boolean
         }
         Update: {
           avatar_url?: string | null
@@ -223,6 +246,7 @@ export type Database = {
           phone?: string | null
           state?: string | null
           updated_at?: string
+          verified?: boolean
         }
         Relationships: []
       }
@@ -328,40 +352,70 @@ export type Database = {
       verifications: {
         Row: {
           admin_notes: string | null
+          banned_until: string | null
           created_at: string
+          dob: string | null
           full_name: string
+          given_name: string | null
           id: string
           id_document_url: string | null
           id_type: string
+          office_address: string | null
+          passport_photo_url: string | null
+          permanently_banned: boolean
+          phone: string | null
           proof_document_url: string | null
+          rejection_count: number
           requested_role: Database["public"]["Enums"]["app_role"]
+          selfie_url: string | null
           status: Database["public"]["Enums"]["verification_status"]
+          surname: string | null
           updated_at: string
           user_id: string
         }
         Insert: {
           admin_notes?: string | null
+          banned_until?: string | null
           created_at?: string
+          dob?: string | null
           full_name: string
+          given_name?: string | null
           id?: string
           id_document_url?: string | null
           id_type: string
+          office_address?: string | null
+          passport_photo_url?: string | null
+          permanently_banned?: boolean
+          phone?: string | null
           proof_document_url?: string | null
+          rejection_count?: number
           requested_role?: Database["public"]["Enums"]["app_role"]
+          selfie_url?: string | null
           status?: Database["public"]["Enums"]["verification_status"]
+          surname?: string | null
           updated_at?: string
           user_id: string
         }
         Update: {
           admin_notes?: string | null
+          banned_until?: string | null
           created_at?: string
+          dob?: string | null
           full_name?: string
+          given_name?: string | null
           id?: string
           id_document_url?: string | null
           id_type?: string
+          office_address?: string | null
+          passport_photo_url?: string | null
+          permanently_banned?: boolean
+          phone?: string | null
           proof_document_url?: string | null
+          rejection_count?: number
           requested_role?: Database["public"]["Enums"]["app_role"]
+          selfie_url?: string | null
           status?: Database["public"]["Enums"]["verification_status"]
+          surname?: string | null
           updated_at?: string
           user_id?: string
         }

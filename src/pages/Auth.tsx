@@ -54,8 +54,12 @@ export default function Auth() {
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
+    const identifier = email.trim();
+    if (!identifier) {
+      toast({ title: "Enter your email or username", variant: "destructive" });
+      return;
+    }
     try {
-      emailSchema.parse(email);
       passwordSchema.parse(password);
     } catch (err) {
       if (err instanceof z.ZodError) {
@@ -63,8 +67,28 @@ export default function Auth() {
       }
       return;
     }
+
     setSubmitting(true);
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+
+    // Resolve username → email if no "@"
+    let loginEmail = identifier;
+    if (!identifier.includes("@")) {
+      const { data: resolved, error: rpcError } = await supabase.rpc("get_email_by_username", {
+        _username: identifier,
+      });
+      if (rpcError || !resolved) {
+        setSubmitting(false);
+        toast({
+          title: "Sign in failed",
+          description: "No account matches that username.",
+          variant: "destructive",
+        });
+        return;
+      }
+      loginEmail = resolved as string;
+    }
+
+    const { error } = await supabase.auth.signInWithPassword({ email: loginEmail, password });
     setSubmitting(false);
     if (error) {
       toast({ title: "Sign in failed", description: error.message, variant: "destructive" });

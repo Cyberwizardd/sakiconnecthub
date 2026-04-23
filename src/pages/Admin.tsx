@@ -17,6 +17,7 @@ type Verification = {
   surname: string | null;
   given_name: string | null;
   full_name: string | null;
+  gender: string | null;
   dob: string | null;
   phone: string | null;
   office_address: string | null;

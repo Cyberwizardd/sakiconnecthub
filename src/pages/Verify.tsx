@@ -287,6 +287,18 @@ export default function Verify() {
             <Field label="Given name" required>
               <Input value={form.given_name} onChange={(e) => setForm({ ...form, given_name: e.target.value })} />
             </Field>
+            <Field label="Gender" required>
+              <select
+                value={form.gender}
+                onChange={(e) => setForm({ ...form, gender: e.target.value as typeof form.gender })}
+                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
+              >
+                <option value="">Select gender…</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+              </select>
+            </Field>
             <Field label="Date of birth" required>
               <Input type="date" value={form.dob} onChange={(e) => setForm({ ...form, dob: e.target.value })} />
             </Field>

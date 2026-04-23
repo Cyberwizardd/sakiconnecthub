@@ -136,6 +136,7 @@ export type Database = {
           status: Database["public"]["Enums"]["listing_status"]
           title: string
           updated_at: string
+          video_url: string | null
           views: number
         }
         Insert: {
@@ -154,6 +155,7 @@ export type Database = {
           status?: Database["public"]["Enums"]["listing_status"]
           title: string
           updated_at?: string
+          video_url?: string | null
           views?: number
         }
         Update: {
@@ -172,6 +174,7 @@ export type Database = {
           status?: Database["public"]["Enums"]["listing_status"]
           title?: string
           updated_at?: string
+          video_url?: string | null
           views?: number
         }
         Relationships: []
@@ -443,7 +446,14 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "agent" | "owner" | "user"
-      item_condition: "new" | "used" | "refurbished" | "service"
+      item_condition:
+        | "new"
+        | "used"
+        | "refurbished"
+        | "service"
+        | "fairly_used"
+        | "pre_order"
+        | "uk_used"
       listing_status: "active" | "inactive" | "rented" | "sold"
       marketplace_category:
         | "electronics"
@@ -455,6 +465,10 @@ export type Database = {
         | "food"
         | "beauty"
         | "other"
+        | "furniture"
+        | "shoe"
+        | "cloth"
+        | "hair"
       price_period: "yearly" | "monthly" | "one_time"
       property_type:
         | "apartment"
@@ -593,7 +607,15 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "agent", "owner", "user"],
-      item_condition: ["new", "used", "refurbished", "service"],
+      item_condition: [
+        "new",
+        "used",
+        "refurbished",
+        "service",
+        "fairly_used",
+        "pre_order",
+        "uk_used",
+      ],
       listing_status: ["active", "inactive", "rented", "sold"],
       marketplace_category: [
         "electronics",
@@ -605,6 +627,10 @@ export const Constants = {
         "food",
         "beauty",
         "other",
+        "furniture",
+        "shoe",
+        "cloth",
+        "hair",
       ],
       price_period: ["yearly", "monthly", "one_time"],
       property_type: [

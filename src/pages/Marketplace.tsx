@@ -143,9 +143,6 @@ export default function Marketplace() {
             <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
               Goods & services from your neighbours
             </h1>
-            <p className="max-w-2xl text-muted-foreground">
-              Anyone can browse — no signup needed. Verified sellers appear first for extra trust.
-            </p>
             <div className="mt-4 flex flex-col gap-3 sm:flex-row">
               <div className="relative flex-1">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />

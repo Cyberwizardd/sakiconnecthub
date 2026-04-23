@@ -26,18 +26,22 @@ export function SiteHeader() {
         <nav className="hidden items-center gap-1 lg:flex">
           {navItems.map((item) => {
             const Icon = item.icon;
+            const isHome = item.to === "/";
+            const active = isHome
+              ? pathname === "/"
+              : pathname === item.to || pathname.startsWith(item.to + "/");
             return (
               <RRNavLink
                 key={item.to}
                 to={item.to}
-                className={({ isActive }) =>
-                  cn(
-                    "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-base",
-                    isActive || pathname.startsWith(item.to)
-                      ? "bg-primary/10 text-primary"
-                      : "text-muted-foreground hover:bg-secondary hover:text-foreground",
-                  )
-                }
+                end={item.end}
+                reloadDocument={isHome}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-base",
+                  active
+                    ? "bg-primary/10 text-primary"
+                    : "text-muted-foreground hover:bg-secondary hover:text-foreground",
+                )}
               >
                 {Icon && <Icon className="h-4 w-4" />}
                 {item.label}

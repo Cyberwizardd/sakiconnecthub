@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import { useVerification } from "@/hooks/useVerification";
+import { VerifiedBadge } from "@/components/VerifiedBadge";
 import { toast as legacyToast } from "@/hooks/use-toast";
 
 const tiles = [

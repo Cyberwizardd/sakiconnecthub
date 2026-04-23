@@ -22,6 +22,7 @@ import Admin from "./pages/Admin.tsx";
 import Auth from "./pages/Auth.tsx";
 import { AuthProvider } from "@/hooks/useAuth";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
+import { RequireVerified } from "@/components/RequireVerified";
 
 const queryClient = new QueryClient();
 
@@ -37,12 +38,12 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/properties" element={<Properties />} />
             <Route path="/properties/:id" element={<PropertyDetail />} />
-            <Route path="/list-property" element={<ListProperty />} />
+            <Route path="/list-property" element={<ProtectedRoute><RequireVerified><ListProperty /></RequireVerified></ProtectedRoute>} />
+            <Route path="/post-marketplace" element={<ProtectedRoute><RequireVerified><PostMarketplace /></RequireVerified></ProtectedRoute>} />
+            <Route path="/verify" element={<ProtectedRoute><Verify /></ProtectedRoute>} />
             <Route path="/marketplace" element={<Marketplace />} />
             <Route path="/marketplace/:id" element={<MarketplaceDetail />} />
-            <Route path="/post-marketplace" element={<PostMarketplace />} />
             <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-            <Route path="/verify" element={<Verify />} />
             <Route path="/for-renters" element={<ForRenters />} />
             <Route path="/for-sellers" element={<ForSellers />} />
             <Route path="/for-agents" element={<ForAgents />} />

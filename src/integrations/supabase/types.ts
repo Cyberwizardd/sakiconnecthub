@@ -222,6 +222,7 @@ export type Database = {
           phone: string | null
           state: string | null
           updated_at: string
+          username: string | null
           verified: boolean
         }
         Insert: {
@@ -234,6 +235,7 @@ export type Database = {
           phone?: string | null
           state?: string | null
           updated_at?: string
+          username?: string | null
           verified?: boolean
         }
         Update: {
@@ -246,6 +248,7 @@ export type Database = {
           phone?: string | null
           state?: string | null
           updated_at?: string
+          username?: string | null
           verified?: boolean
         }
         Relationships: []

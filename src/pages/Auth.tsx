@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { z } from "zod";
-import { ArrowLeft, Loader2, Mail, Lock, User as UserIcon } from "lucide-react";
+import { ArrowLeft, Loader2, Mail, Lock, User as UserIcon, AtSign, Phone } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import { useAuth } from "@/hooks/useAuth";
@@ -16,6 +16,18 @@ import { toast } from "@/hooks/use-toast";
 const emailSchema = z.string().trim().email("Enter a valid email").max(255);
 const passwordSchema = z.string().min(8, "At least 8 characters").max(72);
 const nameSchema = z.string().trim().min(2, "Name too short").max(80);
+const usernameSchema = z
+  .string()
+  .trim()
+  .min(3, "Username must be at least 3 characters")
+  .max(30, "Username too long")
+  .regex(/^[a-zA-Z0-9_]+$/, "Only letters, numbers and underscores");
+const phoneSchema = z
+  .string()
+  .trim()
+  .min(7, "Enter a valid phone number")
+  .max(20, "Phone number too long")
+  .regex(/^[0-9+\-\s()]+$/, "Only digits, +, -, spaces and ()");
 
 export default function Auth() {
   const navigate = useNavigate();
@@ -27,7 +39,14 @@ export default function Auth() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
+  const [username, setUsername] = useState("");
+  const [phone, setPhone] = useState("");
   const [submitting, setSubmitting] = useState(false);
+
+  // Forgot password modal state
+  const [showForgot, setShowForgot] = useState(false);
+  const [forgotEmail, setForgotEmail] = useState("");
+  const [forgotSubmitting, setForgotSubmitting] = useState(false);
 
   useEffect(() => {
     if (!authLoading && user) navigate(from, { replace: true });
@@ -59,6 +78,8 @@ export default function Auth() {
     e.preventDefault();
     try {
       nameSchema.parse(displayName);
+      usernameSchema.parse(username);
+      phoneSchema.parse(phone);
       emailSchema.parse(email);
       passwordSchema.parse(password);
     } catch (err) {
@@ -67,13 +88,32 @@ export default function Auth() {
       }
       return;
     }
+
     setSubmitting(true);
+
+    // Pre-check username uniqueness (best-effort; DB unique constraint enforces it)
+    const { data: existingUsername } = await supabase
+      .from("profiles")
+      .select("id")
+      .eq("username", username.trim().toLowerCase())
+      .maybeSingle();
+
+    if (existingUsername) {
+      setSubmitting(false);
+      toast({ title: "Username taken", description: "Please choose a different username.", variant: "destructive" });
+      return;
+    }
+
     const { error } = await supabase.auth.signUp({
       email,
       password,
       options: {
         emailRedirectTo: `${window.location.origin}/dashboard`,
-        data: { display_name: displayName },
+        data: {
+          display_name: displayName,
+          username: username.trim().toLowerCase(),
+          phone: phone.trim(),
+        },
       },
     });
     setSubmitting(false);
@@ -87,8 +127,11 @@ export default function Auth() {
       });
       return;
     }
-    toast({ title: "Account created", description: "You're signed in." });
-    navigate(from, { replace: true });
+    toast({
+      title: "Check your inbox",
+      description: "We sent a confirmation link to your email. Verify it to finish signing in.",
+    });
+    setTab("signin");
   };
 
   const handleGoogle = async () => {
@@ -103,6 +146,30 @@ export default function Auth() {
     }
     if (result.redirected) return;
     navigate(from, { replace: true });
+  };
+
+  const handleForgotPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      emailSchema.parse(forgotEmail);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        toast({ title: "Check your email", description: err.errors[0].message, variant: "destructive" });
+      }
+      return;
+    }
+    setForgotSubmitting(true);
+    const { error } = await supabase.auth.resetPasswordForEmail(forgotEmail, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+    setForgotSubmitting(false);
+    if (error) {
+      toast({ title: "Could not send reset email", description: error.message, variant: "destructive" });
+      return;
+    }
+    toast({ title: "Reset link sent", description: "Check your email for the password reset link." });
+    setShowForgot(false);
+    setForgotEmail("");
   };
 
   return (
@@ -134,25 +201,63 @@ export default function Auth() {
               </TabsList>
 
               <TabsContent value="signin" className="mt-5">
-                <form onSubmit={handleSignIn} className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="signin-email">Email</Label>
-                    <div className="relative">
-                      <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                      <Input id="signin-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="pl-9" autoComplete="email" />
+                {!showForgot ? (
+                  <form onSubmit={handleSignIn} className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="signin-email">Email</Label>
+                      <div className="relative">
+                        <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                        <Input id="signin-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="pl-9" autoComplete="email" />
+                      </div>
                     </div>
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="signin-password">Password</Label>
-                    <div className="relative">
-                      <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                      <Input id="signin-password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" className="pl-9" autoComplete="current-password" />
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <Label htmlFor="signin-password">Password</Label>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setForgotEmail(email);
+                            setShowForgot(true);
+                          }}
+                          className="text-xs font-medium text-primary hover:underline"
+                        >
+                          Forgot password?
+                        </button>
+                      </div>
+                      <div className="relative">
+                        <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                        <Input id="signin-password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" className="pl-9" autoComplete="current-password" />
+                      </div>
                     </div>
-                  </div>
-                  <Button type="submit" variant="hero" className="w-full" disabled={submitting}>
-                    {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Sign in"}
-                  </Button>
-                </form>
+                    <Button type="submit" variant="hero" className="w-full" disabled={submitting}>
+                      {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Sign in"}
+                    </Button>
+                  </form>
+                ) : (
+                  <form onSubmit={handleForgotPassword} className="space-y-4">
+                    <div className="space-y-1">
+                      <h2 className="font-display text-lg font-semibold">Reset your password</h2>
+                      <p className="text-sm text-muted-foreground">
+                        Enter the email tied to your account. We'll send you a secure link to set a new password.
+                      </p>
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="forgot-email">Email</Label>
+                      <div className="relative">
+                        <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                        <Input id="forgot-email" type="email" required value={forgotEmail} onChange={(e) => setForgotEmail(e.target.value)} placeholder="you@example.com" className="pl-9" autoComplete="email" />
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button type="button" variant="outline" className="flex-1" onClick={() => setShowForgot(false)} disabled={forgotSubmitting}>
+                        Back
+                      </Button>
+                      <Button type="submit" variant="hero" className="flex-1" disabled={forgotSubmitting}>
+                        {forgotSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Send link"}
+                      </Button>
+                    </div>
+                  </form>
+                )}
               </TabsContent>
 
               <TabsContent value="signup" className="mt-5">
@@ -162,6 +267,37 @@ export default function Auth() {
                     <div className="relative">
                       <UserIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                       <Input id="signup-name" required value={displayName} onChange={(e) => setDisplayName(e.target.value)} placeholder="Adebayo Ogun" className="pl-9" autoComplete="name" />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="signup-username">Username</Label>
+                    <div className="relative">
+                      <AtSign className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                      <Input
+                        id="signup-username"
+                        required
+                        value={username}
+                        onChange={(e) => setUsername(e.target.value.toLowerCase())}
+                        placeholder="adebayo_o"
+                        className="pl-9"
+                        autoComplete="username"
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="signup-phone">Phone number</Label>
+                    <div className="relative">
+                      <Phone className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                      <Input
+                        id="signup-phone"
+                        type="tel"
+                        required
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="+234 803 123 4567"
+                        className="pl-9"
+                        autoComplete="tel"
+                      />
                     </div>
                   </div>
                   <div className="space-y-2">
@@ -181,6 +317,9 @@ export default function Auth() {
                   <Button type="submit" variant="hero" className="w-full" disabled={submitting}>
                     {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Create account"}
                   </Button>
+                  <p className="text-center text-xs text-muted-foreground">
+                    You'll receive a confirmation email — verify it to start using SakiConnect.
+                  </p>
                 </form>
               </TabsContent>
             </Tabs>

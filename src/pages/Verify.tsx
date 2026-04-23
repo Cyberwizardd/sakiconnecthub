@@ -19,6 +19,7 @@ const Required = () => <span className="text-destructive">*</span>;
 const schema = z.object({
   surname: z.string().trim().min(2, "Surname is required").max(80),
   given_name: z.string().trim().min(2, "Given name is required").max(80),
+  gender: z.enum(["male", "female", "other"], { errorMap: () => ({ message: "Gender is required" }) }),
   dob: z.string().min(1, "Date of birth is required"),
   phone: z.string().trim().min(7, "Phone is required").max(20),
   office_address: z.string().trim().min(5, "Office address is required").max(255),
@@ -35,6 +36,7 @@ export default function Verify() {
   const [form, setForm] = useState({
     surname: "",
     given_name: "",
+    gender: "" as "" | "male" | "female" | "other",
     dob: "",
     phone: "",
     office_address: "",
@@ -156,6 +158,7 @@ export default function Verify() {
             surname: form.surname,
             given_name: form.given_name,
             dob: form.dob,
+            gender: form.gender,
             phone: form.phone,
             office_address: form.office_address,
             passport_photo_url: passportPath,
@@ -173,6 +176,7 @@ export default function Verify() {
           surname: form.surname,
           given_name: form.given_name,
           dob: form.dob,
+          gender: form.gender,
           phone: form.phone,
           office_address: form.office_address,
           passport_photo_url: passportPath,
@@ -282,6 +286,18 @@ export default function Verify() {
             </Field>
             <Field label="Given name" required>
               <Input value={form.given_name} onChange={(e) => setForm({ ...form, given_name: e.target.value })} />
+            </Field>
+            <Field label="Gender" required>
+              <select
+                value={form.gender}
+                onChange={(e) => setForm({ ...form, gender: e.target.value as typeof form.gender })}
+                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
+              >
+                <option value="">Select gender…</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+              </select>
             </Field>
             <Field label="Date of birth" required>
               <Input type="date" value={form.dob} onChange={(e) => setForm({ ...form, dob: e.target.value })} />

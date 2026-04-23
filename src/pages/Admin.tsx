@@ -17,6 +17,7 @@ type Verification = {
   surname: string | null;
   given_name: string | null;
   full_name: string | null;
+  gender: string | null;
   dob: string | null;
   phone: string | null;
   office_address: string | null;
@@ -172,6 +173,7 @@ export default function Admin() {
               <div className="grid gap-3 sm:grid-cols-2">
                 <Info label="Surname" value={selected.surname} />
                 <Info label="Given name" value={selected.given_name} />
+                <Info label="Gender" value={selected.gender} />
                 <Info label="Date of birth" value={selected.dob} />
                 <Info label="Phone" value={selected.phone} />
                 <div className="sm:col-span-2"><Info label="Office address" value={selected.office_address} /></div>

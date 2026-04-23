@@ -356,6 +356,7 @@ export type Database = {
           created_at: string
           dob: string | null
           full_name: string
+          gender: string | null
           given_name: string | null
           id: string
           id_document_url: string | null
@@ -379,6 +380,7 @@ export type Database = {
           created_at?: string
           dob?: string | null
           full_name: string
+          gender?: string | null
           given_name?: string | null
           id?: string
           id_document_url?: string | null
@@ -402,6 +404,7 @@ export type Database = {
           created_at?: string
           dob?: string | null
           full_name?: string
+          gender?: string | null
           given_name?: string | null
           id?: string
           id_document_url?: string | null

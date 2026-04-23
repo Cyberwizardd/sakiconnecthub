@@ -7,10 +7,10 @@ import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 
 const navItems = [
+  { to: "/", label: "Home", icon: Home, end: true },
   { to: "/properties", label: "Properties", icon: Home },
   { to: "/marketplace", label: "Marketplace", icon: Store },
-  { to: "/for-renters", label: "For Renters" },
-  { to: "/for-agents", label: "For Agents" },
+  { to: "/agents", label: "Agents" },
 ];
 
 export function SiteHeader() {

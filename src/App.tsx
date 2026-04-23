@@ -17,6 +17,7 @@ import Verify from "./pages/Verify.tsx";
 import ForRenters from "./pages/ForRenters.tsx";
 import ForSellers from "./pages/ForSellers.tsx";
 import ForAgents from "./pages/ForAgents.tsx";
+import Agents from "./pages/Agents.tsx";
 import Admin from "./pages/Admin.tsx";
 import Auth from "./pages/Auth.tsx";
 import { AuthProvider } from "@/hooks/useAuth";
@@ -45,6 +46,7 @@ const App = () => (
             <Route path="/for-renters" element={<ForRenters />} />
             <Route path="/for-sellers" element={<ForSellers />} />
             <Route path="/for-agents" element={<ForAgents />} />
+            <Route path="/agents" element={<Agents />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/auth" element={<Auth />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

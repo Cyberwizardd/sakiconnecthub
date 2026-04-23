@@ -40,7 +40,7 @@ const App = () => (
             <Route path="/properties" element={<Properties />} />
             <Route path="/properties/:id" element={<PropertyDetail />} />
             <Route path="/list-property" element={<ProtectedRoute><RequireVerified><ListProperty /></RequireVerified></ProtectedRoute>} />
-            <Route path="/post-marketplace" element={<ProtectedRoute><RequireVerified><PostMarketplace /></RequireVerified></ProtectedRoute>} />
+            <Route path="/post-marketplace" element={<ProtectedRoute><PostMarketplace /></ProtectedRoute>} />
             <Route path="/verify" element={<ProtectedRoute><Verify /></ProtectedRoute>} />
             <Route path="/marketplace" element={<Marketplace />} />
             <Route path="/marketplace/:id" element={<MarketplaceDetail />} />

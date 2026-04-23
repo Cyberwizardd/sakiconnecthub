@@ -43,9 +43,7 @@ const App = () => (
             <Route path="/verify" element={<ProtectedRoute><Verify /></ProtectedRoute>} />
             <Route path="/marketplace" element={<Marketplace />} />
             <Route path="/marketplace/:id" element={<MarketplaceDetail />} />
-            <Route path="/post-marketplace" element={<PostMarketplace />} />
             <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-            <Route path="/verify" element={<Verify />} />
             <Route path="/for-renters" element={<ForRenters />} />
             <Route path="/for-sellers" element={<ForSellers />} />
             <Route path="/for-agents" element={<ForAgents />} />

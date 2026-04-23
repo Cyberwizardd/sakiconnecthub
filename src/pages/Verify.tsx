@@ -19,6 +19,7 @@ const Required = () => <span className="text-destructive">*</span>;
 const schema = z.object({
   surname: z.string().trim().min(2, "Surname is required").max(80),
   given_name: z.string().trim().min(2, "Given name is required").max(80),
+  gender: z.enum(["male", "female", "other"], { errorMap: () => ({ message: "Gender is required" }) }),
   dob: z.string().min(1, "Date of birth is required"),
   phone: z.string().trim().min(7, "Phone is required").max(20),
   office_address: z.string().trim().min(5, "Office address is required").max(255),
@@ -35,6 +36,7 @@ export default function Verify() {
   const [form, setForm] = useState({
     surname: "",
     given_name: "",
+    gender: "" as "" | "male" | "female" | "other",
     dob: "",
     phone: "",
     office_address: "",

@@ -46,6 +46,7 @@ const App = () => (
             <Route path="/for-renters" element={<ForRenters />} />
             <Route path="/for-sellers" element={<ForSellers />} />
             <Route path="/for-agents" element={<ForAgents />} />
+            <Route path="/agents" element={<Agents />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/auth" element={<Auth />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { Star, MapPin, Phone, MessageCircle, BadgeCheck, Search } from "lucide-react";
+import { Star, MapPin, Phone, MessageCircle, Search } from "lucide-react";
+import { VerifiedBadge } from "@/components/VerifiedBadge";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Button } from "@/components/ui/button";
@@ -18,6 +19,7 @@ type AgentRow = {
   bio: string | null;
   city: string | null;
   phone: string | null;
+  verified: boolean;
   listings: number;
   rating: number;
   reviews: number;
@@ -48,7 +50,7 @@ export default function Agents() {
       const [{ data: profiles }, { data: props }] = await Promise.all([
         supabase
           .from("profiles")
-          .select("id, display_name, avatar_url, bio, city, phone")
+          .select("id, display_name, avatar_url, bio, city, phone, verified")
           .in("id", ids),
         supabase
           .from("properties")
@@ -72,6 +74,7 @@ export default function Agents() {
           bio: p.bio,
           city: p.city,
           phone: p.phone,
+          verified: !!p.verified,
           listings: counts.get(p.id) ?? 0,
           rating: Math.round(rating * 10) / 10,
           reviews,
@@ -168,7 +171,7 @@ export default function Agents() {
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-1.5">
                             <h3 className="truncate font-display text-lg font-bold">{a.display_name ?? "Saki Agent"}</h3>
-                            <BadgeCheck className="h-4 w-4 shrink-0 text-primary" />
+                            <VerifiedBadge verified={a.verified} />
                           </div>
                           <div className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
                             <MapPin className="h-3 w-3" />

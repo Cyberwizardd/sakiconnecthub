@@ -60,7 +60,10 @@ export default function Dashboard() {
                 <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-accent backdrop-blur-sm">
                   Dashboard
                 </span>
-                <h1 className="mt-3 font-display text-3xl font-bold sm:text-4xl">Welcome back, {name}</h1>
+                <h1 className="mt-3 flex flex-wrap items-center gap-2 font-display text-3xl font-bold sm:text-4xl">
+                  <span>Welcome back, {name}</span>
+                  <VerifiedBadge verified={verified} showLabel size="lg" className="bg-white/15 text-white" />
+                </h1>
                 <p className="mt-2 text-primary-foreground/80">{user?.email}</p>
               </div>
               <Button variant="glass" onClick={handleSignOut}>

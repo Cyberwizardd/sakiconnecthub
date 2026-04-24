@@ -33,14 +33,13 @@ type Profile = {
 
 const CATEGORIES = [
   { value: "all", label: "All" },
-  { value: "phone", label: "Phones" },
+  { value: "phones", label: "Phones" },
   { value: "electronics", label: "Electronics" },
   { value: "furniture", label: "Furniture" },
   { value: "shoe", label: "Shoes" },
   { value: "cloth", label: "Clothes" },
   { value: "hair", label: "Hair" },
-  { value: "services", label: "Services" },
-  { value: "others", label: "Others" },
+  { value: "other", label: "Others" },
 ];
 
 function formatNaira(n: number) {

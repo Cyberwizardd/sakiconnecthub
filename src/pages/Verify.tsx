@@ -51,6 +51,7 @@ export default function Verify() {
   const streamRef = useRef<MediaStream | null>(null);
   const [selfieDataUrl, setSelfieDataUrl] = useState<string | null>(null);
   const [cameraOn, setCameraOn] = useState(false);
+  const [showFaceVerify, setShowFaceVerify] = useState(false);
 
   useEffect(() => {
     return () => stopCamera();

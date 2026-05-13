@@ -13,6 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/hooks/useAuth";
 import { useVerification } from "@/hooks/useVerification";
 import { supabase } from "@/integrations/supabase/client";
+import { FaceVerification } from "@/components/verify/FaceVerification";
 
 const Required = () => <span className="text-destructive">*</span>;
 

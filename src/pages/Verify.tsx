@@ -13,6 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/hooks/useAuth";
 import { useVerification } from "@/hooks/useVerification";
 import { supabase } from "@/integrations/supabase/client";
+import { FaceVerification } from "@/components/verify/FaceVerification";
 
 const Required = () => <span className="text-destructive">*</span>;
 
@@ -50,6 +51,7 @@ export default function Verify() {
   const streamRef = useRef<MediaStream | null>(null);
   const [selfieDataUrl, setSelfieDataUrl] = useState<string | null>(null);
   const [cameraOn, setCameraOn] = useState(false);
+  const [showFaceVerify, setShowFaceVerify] = useState(false);
 
   useEffect(() => {
     return () => stopCamera();
@@ -125,7 +127,7 @@ export default function Verify() {
       return;
     }
     setStep(2);
-    setTimeout(startCamera, 250);
+    setShowFaceVerify(true);
   };
 
   const dataUrlToBlob = async (dataUrl: string) => (await fetch(dataUrl)).blob();
@@ -338,43 +340,45 @@ export default function Verify() {
 
       {step === 2 && (
         <div className="rounded-3xl border border-border bg-card p-6 shadow-soft sm:p-8">
-          <h2 className="font-display text-xl font-bold">Live selfie</h2>
+          <h2 className="font-display text-xl font-bold">Facial verification</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Position your face in the frame and capture a clear photo. This proves you're a real person.
+            We'll guide you through a quick liveness check: center your face, blink, turn your head, and smile.
           </p>
 
           <div className="mt-6 flex flex-col items-center gap-4">
-            <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-border bg-secondary aspect-[4/3]">
+            <div className="relative aspect-square w-full max-w-xs overflow-hidden rounded-full border-4 border-border bg-secondary">
               {selfieDataUrl ? (
-                <img src={selfieDataUrl} alt="Captured selfie" className="h-full w-full object-cover" />
+                <img src={selfieDataUrl} alt="Captured selfie" className="h-full w-full object-cover" style={{ transform: "scaleX(-1)" }} />
               ) : (
-                <video ref={videoRef} className="h-full w-full object-cover" playsInline muted />
-              )}
-              <canvas ref={canvasRef} className="hidden" />
-              {!cameraOn && !selfieDataUrl && (
-                <div className="absolute inset-0 grid place-items-center">
-                  <Button onClick={startCamera} variant="hero"><Camera className="h-4 w-4" /> Start camera</Button>
+                <div className="grid h-full w-full place-items-center text-muted-foreground">
+                  <Camera className="h-12 w-12" />
                 </div>
               )}
             </div>
 
-            <div className="flex flex-wrap justify-center gap-3">
-              {cameraOn && !selfieDataUrl && (
-                <Button onClick={captureSelfie}><Camera className="h-4 w-4" /> Capture</Button>
-              )}
-              {selfieDataUrl && (
-                <Button variant="outline" onClick={retakeSelfie}>Retake</Button>
-              )}
-            </div>
+            <Button onClick={() => setShowFaceVerify(true)} variant={selfieDataUrl ? "outline" : "default"} size="lg">
+              <Camera className="h-4 w-4" />
+              {selfieDataUrl ? "Retake verification" : "Start facial verification"}
+            </Button>
           </div>
 
           <div className="mt-8 flex justify-between">
-            <Button variant="ghost" onClick={() => { stopCamera(); setStep(1); }}>Back</Button>
+            <Button variant="ghost" onClick={() => setStep(1)}>Back</Button>
             <Button onClick={submit} disabled={!selfieDataUrl || submitting}>
               {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Submit for review"}
             </Button>
           </div>
         </div>
+      )}
+
+      {showFaceVerify && (
+        <FaceVerification
+          onCancel={() => setShowFaceVerify(false)}
+          onCapture={(_blob, dataUrl) => {
+            setSelfieDataUrl(dataUrl);
+            setShowFaceVerify(false);
+          }}
+        />
       )}
 
       {step === 3 && (

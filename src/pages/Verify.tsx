@@ -126,7 +126,7 @@ export default function Verify() {
       return;
     }
     setStep(2);
-    setTimeout(startCamera, 250);
+    setShowFaceVerify(true);
   };
 
   const dataUrlToBlob = async (dataUrl: string) => (await fetch(dataUrl)).blob();

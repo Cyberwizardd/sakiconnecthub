@@ -154,3 +154,5 @@
 @layer components {
   .container-saki { @apply container max-w-7xl; }
 }
+
+#lovable-badge { display: none !important; }

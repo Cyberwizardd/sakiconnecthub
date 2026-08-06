@@ -56,7 +56,7 @@ export function SiteFooter() {
             <div className="space-y-2 text-sm text-muted-foreground">
               <div className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" /> Saki, Oyo State, Nigeria</div>
               <div className="flex items-center gap-2"><Mail className="h-4 w-4 text-primary" /> hello@sakiconnect.ng</div>
-              <div className="flex items-center gap-2"><Phone className="h-4 w-4 text-primary" /> +234 800 000 0000</div>
+              <div className="flex items-center gap-2"><Phone className="h-4 w-4 text-primary" /> +234 810 907 7032</div>
             </div>
             <div className="flex gap-2 pt-2">
               {[Facebook, Instagram, Twitter].map((Icon, i) => (
@@ -91,9 +91,6 @@ export function SiteFooter() {
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 sm:flex-row sm:items-center">
           <p className="text-xs text-muted-foreground">
             © {new Date().getFullYear()} SakiConnect. Built in Saki City, for Nigeria.
-          </p>
-          <p className="text-xs text-muted-foreground">
-            Transparent 10% platform fee on successful property deals.
           </p>
         </div>
       </div>
